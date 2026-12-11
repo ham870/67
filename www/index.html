@@ -6,69 +6,18 @@
 <meta name="theme-color" content="#100d0e">
 <title>TITAN SYSTEM</title>
 <style>
-:root{--accent:#e34b35;--accent2:#e6a45e;--bg:#0b0b0e;--panel:rgba(22,20,21,.94);--line:#51302d;--muted:#a9a0a0;--wall:none}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:#f3ece7;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background-image:linear-gradient(180deg,rgba(8,8,10,.56),rgba(8,8,10,.96) 44%,#09090b 100%),var(--wall);background-size:cover;background-position:center top;background-attachment:fixed;min-height:100vh}
-button,input{font:inherit}
-button{cursor:pointer}
-.app{max-width:760px;margin:auto;padding:14px 14px calc(88px + env(safe-area-inset-bottom))}
-.hero{min-height:190px;border:1px solid var(--line);border-radius:20px;padding:20px 18px;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(180deg,rgba(0,0,0,.03),rgba(0,0,0,.88)),url('assets/warrior-wallpaper.jpg') center 32%/cover;box-shadow:0 12px 35px #0008;overflow:hidden}
-.brand{font-size:11px;letter-spacing:4px;color:var(--accent2);font-weight:800}
-h1{font-family:Georgia,serif;font-size:clamp(34px,9vw,54px);letter-spacing:3px;margin:7px 0 0;text-shadow:0 3px 14px #000}
-.sub{font-size:10px;letter-spacing:3px;color:#d4c6bd}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:17px;margin-top:13px;box-shadow:0 8px 26px #0006;backdrop-filter:blur(10px)}
-.section{font-size:11px;letter-spacing:2.5px;color:var(--accent2);font-weight:800;margin:0 0 14px}
-.profile{display:grid;grid-template-columns:94px 1fr;gap:15px;align-items:center}
-.level{width:90px;height:90px;border:2px solid var(--accent);border-radius:50%;display:grid;place-content:center;text-align:center;box-shadow:0 0 24px color-mix(in srgb,var(--accent),transparent 65%)}
-.level b{font: bold 34px Georgia;color:var(--accent2)}
-.level small{font-size:9px;letter-spacing:2px;color:var(--muted)}
-.rank{font: bold 20px Georgia;margin-bottom:5px}
-.muted{color:var(--muted);font-size:12px}
-.exp-row{display:flex;justify-content:space-between;font-size:11px;color:var(--accent2);margin-top:17px}
-.track{height:11px;border-radius:20px;background:#393235;border:1px solid #554346;overflow:hidden;margin-top:8px}
-.fill{height:100%;width:0;background:linear-gradient(90deg,#9d211e,var(--accent),#f0a35e);box-shadow:0 0 12px var(--accent);transition:width .35s}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:15px}
-.stat{background:rgba(255,255,255,.045);border:1px solid #493638;border-radius:12px;padding:12px}
-.stat span{font-size:9px;color:var(--muted);letter-spacing:1px}
-.stat b{display:block;color:var(--accent2);font-size:25px;margin-top:4px}
-.workout{border:1px solid #493638;border-radius:13px;padding:14px;margin-top:11px;background:rgba(0,0,0,.22)}
-.workout-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.workout h3{margin:0;font: bold 18px Georgia}
-.pill{font-size:9px;letter-spacing:1.5px;color:var(--accent2);border:1px solid #76503d;border-radius:30px;padding:5px 8px}
-.exercise{font-size:13px;color:#d9cfca;padding:9px 0;border-bottom:1px solid #ffffff12;line-height:1.4}
-.exercise:last-of-type{border:0}
-.btn{border:0;border-radius:10px;padding:13px 14px;font-weight:850;letter-spacing:.7px;background:linear-gradient(100deg,var(--accent),#b63a2b);color:white;width:100%;margin-top:13px}
-.btn:disabled{background:#383335;color:#aaa}
-.btn.secondary{background:#292326;border:1px solid #65413d;color:#e7c4a4}
-.status{text-align:center;color:var(--muted);font-size:10px;margin-top:8px}
-.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
-.mini{background:#ffffff08;border:1px solid #493638;border-radius:11px;padding:12px}
-.mini b{color:var(--accent2);font-size:20px;display:block;margin-top:4px}
-.mini span{color:var(--muted);font-size:10px}
-.theme-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
-.theme{border:1px solid #574448;border-radius:10px;padding:11px;background:#1a1719;color:#eee;text-align:left}
-.theme.active{outline:2px solid var(--accent);border-color:var(--accent)}
-.swatch{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;vertical-align:middle}
-.file-label{display:block;text-align:center;padding:13px;border:1px dashed var(--accent);border-radius:10px;color:var(--accent2);font-weight:700;font-size:12px;margin-top:10px}
-.file-label input{display:none}
-.nav{position:fixed;z-index:5;bottom:0;left:0;right:0;padding:8px 7px calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,1fr);gap:5px;background:rgba(10,9,11,.96);border-top:1px solid #533536;backdrop-filter:blur(15px)}
-.nav button{border:0;background:transparent;color:#9e9290;padding:7px 2px;font-size:10px}
-.nav button span{display:block;font-size:18px;margin-bottom:3px}
-.nav button.active{color:var(--accent2)}
-.page{display:none}.page.active{display:block}
-.notice{font-size:11px;color:#b9aaa3;line-height:1.5}
-.achievement{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #ffffff12;font-size:12px}
-.achievement:last-child{border:0}
-.achievement b{color:var(--accent2)}
-.danger{color:#ff8c82}
-.footer{text-align:center;color:#8e7771;font:11px Georgia;letter-spacing:4px;padding:23px 0 4px}
-@media(min-width:600px){.stats{grid-template-columns:repeat(4,1fr)}.hero{min-height:240px}.app{padding-top:22px}}
+:root{--accent:#f02d25;--accent2:#e8a45d;--bg:#080809;--panel:rgba(13,12,13,.94);--line:#66504a;--muted:#b7aaa4;--wall:none}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#080809;color:#eee5df;font-family:Georgia,'Times New Roman',serif;background-image:linear-gradient(180deg,rgba(4,4,5,.28),rgba(5,5,6,.86) 42%,#070708 100%),var(--wall),url('assets/warrior-wallpaper.jpg');background-size:cover;background-position:center top;background-attachment:fixed;min-height:100vh}button,input{font:inherit}button{cursor:pointer}.app{max-width:760px;margin:auto;padding:12px 12px calc(88px + env(safe-area-inset-bottom))}
+.hero{min-height:205px;border:1px solid #6d4038;border-radius:4px;padding:20px 16px 18px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;background:linear-gradient(180deg,rgba(0,0,0,.08),rgba(0,0,0,.88)),url('assets/warrior-wallpaper.jpg') center 28%/cover;box-shadow:0 10px 35px #000;overflow:hidden}.hero:before,.panel:before{content:'';position:absolute;inset:5px;border:1px solid #b17a5144;pointer-events:none}.brand{font-size:10px;letter-spacing:4px;color:var(--accent2);font-weight:bold;text-shadow:0 2px 6px #000}h1{font-size:clamp(34px,9vw,52px);letter-spacing:3px;margin:6px 0 0;text-shadow:0 3px 14px #000;color:#f0d7c1}.sub{font-size:10px;letter-spacing:3px;color:#e0c7b4}
+.panel{position:relative;background:linear-gradient(145deg,rgba(24,21,21,.97),rgba(7,7,8,.97));border:1px solid var(--line);border-radius:4px;padding:17px 14px;margin-top:12px;box-shadow:0 9px 28px #000b;backdrop-filter:blur(9px)}.section{font-size:12px;letter-spacing:2px;color:var(--accent);font-weight:bold;text-align:center;margin:0 0 15px;padding:7px 4px;border-top:1px solid #6a4038;border-bottom:1px solid #6a4038;text-shadow:0 0 10px #d21c19}.profile{display:grid;grid-template-columns:112px 1fr;gap:14px;align-items:center}.level{width:106px;height:106px;border:2px solid #a62b25;outline:1px solid #c18b5c;outline-offset:4px;border-radius:50%;display:grid;place-content:center;text-align:center;background:radial-gradient(circle,#34100f,#090809 70%);box-shadow:0 0 25px #a91e1e66,inset 0 0 18px #a91e1e55}.level b{font:bold 39px Georgia;color:var(--accent2)}.level small{font-size:9px;letter-spacing:2px;color:var(--muted)}.rank{font:bold 22px Georgia;margin-bottom:5px;color:#e7a35f;text-transform:uppercase}.muted{color:var(--muted);font:12px system-ui}.exp-row{display:flex;justify-content:space-between;font: bold 11px system-ui;color:var(--accent2);margin-top:19px}.track{height:12px;border-radius:2px;background:#282323;border:1px solid #76534b;overflow:hidden;margin-top:8px}.fill{height:100%;width:0;background:linear-gradient(90deg,#76110f,#ed3027,#f3ad62);box-shadow:0 0 14px #f02d25;transition:width .35s}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:15px}.stat{background:linear-gradient(145deg,#211c1b,#0d0c0d);border:1px solid #59413c;border-radius:3px;padding:12px;text-align:center}.stat span{font:9px system-ui;color:#b9aaa3;letter-spacing:1px}.stat b{display:block;color:var(--accent2);font:bold 26px Georgia;margin-top:4px}
+.workout{border:1px solid #654740;border-radius:3px;padding:13px;margin-top:11px;background:linear-gradient(110deg,rgba(46,15,14,.62),rgba(0,0,0,.55));box-shadow:inset 0 0 18px #000}.workout-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.workout h3{margin:0;font:bold 19px Georgia;color:#e8d2c4}.pill{font:9px system-ui;letter-spacing:1.5px;color:var(--accent2);border:1px solid #8a5544;border-radius:2px;padding:5px 8px}.exercise{font:13px/1.45 system-ui;color:#d9cfca;padding:9px 0;border-bottom:1px solid #ffffff16}.exercise:last-of-type{border:0}.btn{border:1px solid #b84a3b;border-radius:3px;padding:13px 14px;font:bold 12px system-ui;letter-spacing:1px;background:linear-gradient(100deg,#a71918,#e33229,#8d1716);color:white;width:100%;margin-top:13px;box-shadow:0 3px 12px #000}.btn:disabled{background:#292526;border-color:#514344;color:#c5aaa1}.btn.secondary{background:#211b1b;border:1px solid #775044;color:#e7c4a4}.status{text-align:center;color:#c5a18e;font:10px system-ui;letter-spacing:1px;margin-top:8px}.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.mini{background:#ffffff08;border:1px solid #59413c;border-radius:3px;padding:12px;text-align:center}.mini b{color:var(--accent2);font:bold 22px Georgia;display:block;margin-top:4px}.mini span{color:var(--muted);font:9px system-ui;letter-spacing:.7px}.theme-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.theme{border:1px solid #574448;border-radius:3px;padding:11px;background:#1a1719;color:#eee;text-align:left}.theme.active{outline:2px solid var(--accent);border-color:var(--accent)}.swatch{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;vertical-align:middle}.file-label{display:block;text-align:center;padding:13px;border:1px dashed var(--accent);border-radius:3px;color:var(--accent2);font:bold 12px system-ui;margin-top:10px}.file-label input{display:none}.nav{position:fixed;z-index:5;bottom:0;left:0;right:0;padding:7px 5px calc(7px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:rgba(7,6,7,.97);border-top:1px solid #74433c;backdrop-filter:blur(15px)}.nav button{border:0;border-top:2px solid transparent;background:transparent;color:#9e9290;padding:6px 2px;font:10px system-ui}.nav button span{display:block;font-size:19px;margin-bottom:3px}.nav button.active{color:#ff594c;border-top-color:#e42c25;text-shadow:0 0 10px #f22}.page{display:none}.page.active{display:block}.notice{font:11px/1.55 system-ui;color:#b9aaa3}.achievement{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #ffffff18;font:12px system-ui}.achievement:last-child{border:0}.achievement b{color:var(--accent2)}.danger{color:#ff8c82}.footer{text-align:center;color:#b36b55;font:11px Georgia;letter-spacing:4px;padding:23px 0 4px;text-shadow:0 0 10px #a21d1d}
+@media(min-width:600px){.stats{grid-template-columns:repeat(4,1fr)}.hero{min-height:250px}.app{padding-top:22px}}
 </style>
 </head>
 <body>
 <div class="app">
 <header class="hero">
- <div class="brand">PERSONAL TRAINING SYSTEM</div>
+ <div class="brand">THE WARRIOR PATH</div>
  <h1>TITAN SYSTEM</h1>
  <div class="sub">NECK &amp; TRAPS DEVELOPMENT</div>
 </header>
@@ -76,7 +25,7 @@ h1{font-family:Georgia,serif;font-size:clamp(34px,9vw,54px);letter-spacing:3px;m
 <main>
 <section id="home" class="page active">
  <div class="panel">
-  <div class="section">ПРОФИЛЬ СПОРТСМЕНА</div>
+  <div class="section">✦ ПРОФИЛЬ ВОИНА ✦</div>
   <div class="profile">
    <div class="level"><b id="level">1</b><small>LEVEL</small></div>
    <div><div class="rank" id="rank">НОВИЧОК</div><div class="muted">Каждая тренировка приближает к цели.</div><div class="muted" style="margin-top:7px">До следующего уровня: <b id="remaining">500</b> EXP</div></div>
@@ -92,7 +41,7 @@ h1{font-family:Georgia,serif;font-size:clamp(34px,9vw,54px);letter-spacing:3px;m
  </div>
 
  <div class="panel">
-  <div class="section">БОЕВОЙ РАСПОРЯДОК</div>
+  <div class="section">⚔ БОЕВОЙ РАСПОРЯДОК ⚔</div>
   <div class="workout">
    <div class="workout-top"><h3>ПОНЕДЕЛЬНИК</h3><span class="pill">NECK</span></div>
    <div class="exercise">01 · Подбородок назад (chin tucks) — 2 × 10</div>
@@ -115,7 +64,7 @@ h1{font-family:Georgia,serif;font-size:clamp(34px,9vw,54px);letter-spacing:3px;m
 </section>
 
 <section id="progress" class="page">
- <div class="panel"><div class="section">СТАТИСТИКА ПРОГРЕССА</div>
+ <div class="panel"><div class="section">✦ СТАТИСТИКА СИСТЕМЫ ✦</div>
   <div class="grid2">
    <div class="mini"><span>ВСЕГО ТРЕНИРОВОК</span><b id="pCount">0</b></div>
    <div class="mini"><span>ЗАРАБОТАНО EXP</span><b id="pExp">0</b></div>
@@ -212,4 +161,4 @@ applyWallpaper(localStorage.getItem('titan_custom_wall')||"url('assets/warrior-w
 render();
 </script>
 </body>
-  </html>
+                                                                             </html>
