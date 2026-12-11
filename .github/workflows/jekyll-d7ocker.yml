@@ -29,17 +29,13 @@ jobs:
           distribution: temurin
           java-version: 21
 
-      - name: Install Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Check Java version
+      - name: Check Java and Android SDK
         run: |
-          echo "JAVA VERSION:"
           java -version
-          echo "JAVAC VERSION:"
           javac -version
-          echo "JAVA HOME:"
-          echo $JAVA_HOME
+          echo "JAVA_HOME=$JAVA_HOME"
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          ls "$ANDROID_HOME"
 
       - name: Install dependencies
         run: npm install
