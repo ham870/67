@@ -1,0 +1,6 @@
+{
+  "appId": "com.titansystem.app",
+  "appName": "TITAN SYSTEM",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}
