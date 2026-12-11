@@ -6,18 +6,17 @@
 <meta name="theme-color" content="#100d0e">
 <title>TITAN SYSTEM</title>
 <style>
-:root{--accent:#f02d25;--accent2:#e8a45d;--bg:#080809;--panel:rgba(13,12,13,.94);--line:#66504a;--muted:#b7aaa4;--wall:none}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#080809;color:#eee5df;font-family:Georgia,'Times New Roman',serif;background-image:linear-gradient(180deg,rgba(4,4,5,.28),rgba(5,5,6,.86) 42%,#070708 100%),var(--wall),url('assets/warrior-wallpaper.jpg');background-size:cover;background-position:center top;background-attachment:fixed;min-height:100vh}button,input{font:inherit}button{cursor:pointer}.app{max-width:760px;margin:auto;padding:12px 12px calc(88px + env(safe-area-inset-bottom))}
-.hero{min-height:205px;border:1px solid #6d4038;border-radius:4px;padding:20px 16px 18px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;background:linear-gradient(180deg,rgba(0,0,0,.08),rgba(0,0,0,.88)),url('assets/warrior-wallpaper.jpg') center 28%/cover;box-shadow:0 10px 35px #000;overflow:hidden}.hero:before,.panel:before{content:'';position:absolute;inset:5px;border:1px solid #b17a5144;pointer-events:none}.brand{font-size:10px;letter-spacing:4px;color:var(--accent2);font-weight:bold;text-shadow:0 2px 6px #000}h1{font-size:clamp(34px,9vw,52px);letter-spacing:3px;margin:6px 0 0;text-shadow:0 3px 14px #000;color:#f0d7c1}.sub{font-size:10px;letter-spacing:3px;color:#e0c7b4}
-.panel{position:relative;background:linear-gradient(145deg,rgba(24,21,21,.97),rgba(7,7,8,.97));border:1px solid var(--line);border-radius:4px;padding:17px 14px;margin-top:12px;box-shadow:0 9px 28px #000b;backdrop-filter:blur(9px)}.section{font-size:12px;letter-spacing:2px;color:var(--accent);font-weight:bold;text-align:center;margin:0 0 15px;padding:7px 4px;border-top:1px solid #6a4038;border-bottom:1px solid #6a4038;text-shadow:0 0 10px #d21c19}.profile{display:grid;grid-template-columns:112px 1fr;gap:14px;align-items:center}.level{width:106px;height:106px;border:2px solid #a62b25;outline:1px solid #c18b5c;outline-offset:4px;border-radius:50%;display:grid;place-content:center;text-align:center;background:radial-gradient(circle,#34100f,#090809 70%);box-shadow:0 0 25px #a91e1e66,inset 0 0 18px #a91e1e55}.level b{font:bold 39px Georgia;color:var(--accent2)}.level small{font-size:9px;letter-spacing:2px;color:var(--muted)}.rank{font:bold 22px Georgia;margin-bottom:5px;color:#e7a35f;text-transform:uppercase}.muted{color:var(--muted);font:12px system-ui}.exp-row{display:flex;justify-content:space-between;font: bold 11px system-ui;color:var(--accent2);margin-top:19px}.track{height:12px;border-radius:2px;background:#282323;border:1px solid #76534b;overflow:hidden;margin-top:8px}.fill{height:100%;width:0;background:linear-gradient(90deg,#76110f,#ed3027,#f3ad62);box-shadow:0 0 14px #f02d25;transition:width .35s}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:15px}.stat{background:linear-gradient(145deg,#211c1b,#0d0c0d);border:1px solid #59413c;border-radius:3px;padding:12px;text-align:center}.stat span{font:9px system-ui;color:#b9aaa3;letter-spacing:1px}.stat b{display:block;color:var(--accent2);font:bold 26px Georgia;margin-top:4px}
-.workout{border:1px solid #654740;border-radius:3px;padding:13px;margin-top:11px;background:linear-gradient(110deg,rgba(46,15,14,.62),rgba(0,0,0,.55));box-shadow:inset 0 0 18px #000}.workout-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.workout h3{margin:0;font:bold 19px Georgia;color:#e8d2c4}.pill{font:9px system-ui;letter-spacing:1.5px;color:var(--accent2);border:1px solid #8a5544;border-radius:2px;padding:5px 8px}.exercise{font:13px/1.45 system-ui;color:#d9cfca;padding:9px 0;border-bottom:1px solid #ffffff16}.exercise:last-of-type{border:0}.btn{border:1px solid #b84a3b;border-radius:3px;padding:13px 14px;font:bold 12px system-ui;letter-spacing:1px;background:linear-gradient(100deg,#a71918,#e33229,#8d1716);color:white;width:100%;margin-top:13px;box-shadow:0 3px 12px #000}.btn:disabled{background:#292526;border-color:#514344;color:#c5aaa1}.btn.secondary{background:#211b1b;border:1px solid #775044;color:#e7c4a4}.status{text-align:center;color:#c5a18e;font:10px system-ui;letter-spacing:1px;margin-top:8px}.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.mini{background:#ffffff08;border:1px solid #59413c;border-radius:3px;padding:12px;text-align:center}.mini b{color:var(--accent2);font:bold 22px Georgia;display:block;margin-top:4px}.mini span{color:var(--muted);font:9px system-ui;letter-spacing:.7px}.theme-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.theme{border:1px solid #574448;border-radius:3px;padding:11px;background:#1a1719;color:#eee;text-align:left}.theme.active{outline:2px solid var(--accent);border-color:var(--accent)}.swatch{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;vertical-align:middle}.file-label{display:block;text-align:center;padding:13px;border:1px dashed var(--accent);border-radius:3px;color:var(--accent2);font:bold 12px system-ui;margin-top:10px}.file-label input{display:none}.nav{position:fixed;z-index:5;bottom:0;left:0;right:0;padding:7px 5px calc(7px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:rgba(7,6,7,.97);border-top:1px solid #74433c;backdrop-filter:blur(15px)}.nav button{border:0;border-top:2px solid transparent;background:transparent;color:#9e9290;padding:6px 2px;font:10px system-ui}.nav button span{display:block;font-size:19px;margin-bottom:3px}.nav button.active{color:#ff594c;border-top-color:#e42c25;text-shadow:0 0 10px #f22}.page{display:none}.page.active{display:block}.notice{font:11px/1.55 system-ui;color:#b9aaa3}.achievement{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #ffffff18;font:12px system-ui}.achievement:last-child{border:0}.achievement b{color:var(--accent2)}.danger{color:#ff8c82}.footer{text-align:center;color:#b36b55;font:11px Georgia;letter-spacing:4px;padding:23px 0 4px;text-shadow:0 0 10px #a21d1d}
-@media(min-width:600px){.stats{grid-template-columns:repeat(4,1fr)}.hero{min-height:250px}.app{padding-top:22px}}
+:root{--red:#b72b27;--gold:#c69a55;--gold2:#f0d49a;--panel:rgba(12,12,14,.91);--line:rgba(190,145,78,.48);--muted:#b9ada0}
+*{box-sizing:border-box}html{background:#080809}body{margin:0;color:#eee7dc;font-family:Georgia,'Times New Roman',serif;background:linear-gradient(180deg,rgba(5,5,7,.28),rgba(5,5,7,.86) 42%,#070708 78%),url('assets/warrior-wallpaper.jpg') center top/100% auto no-repeat fixed,#080809;min-height:100vh}button,input{font:inherit}button{cursor:pointer}.app{max-width:760px;margin:auto;padding:12px 12px calc(88px + env(safe-area-inset-bottom))}
+.hero{min-height:250px;position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:16px 15px 18px;border:1px solid #6f4a35;background:linear-gradient(180deg,transparent 35%,rgba(0,0,0,.9)),url('assets/warrior-wallpaper.jpg') center 24%/cover;box-shadow:0 12px 35px #000b;clip-path:polygon(0 0,97% 0,100% 8%,100% 100%,3% 100%,0 92%)}.hero:before,.panel:before{content:'';position:absolute;inset:5px;border:1px solid rgba(198,154,85,.28);pointer-events:none}.brand{font:800 9px system-ui;letter-spacing:4px;color:var(--gold2);text-shadow:0 2px 6px #000}h1{font-size:clamp(29px,8vw,48px);letter-spacing:3px;margin:5px 0;color:#e6d3b3;text-shadow:0 3px 12px #000}.sub{font:10px system-ui;letter-spacing:3px;color:#d6b77d}
+.panel{position:relative;overflow:hidden;background:linear-gradient(135deg,rgba(27,25,24,.96),rgba(7,7,9,.96));border:1px solid var(--line);padding:17px;margin-top:13px;box-shadow:0 10px 28px #000a}.panel:after{content:'';position:absolute;top:0;left:0;width:38%;height:2px;background:linear-gradient(90deg,var(--gold),transparent)}.section{font:800 10px system-ui;letter-spacing:2.6px;color:var(--gold2);margin:0 0 15px;text-transform:uppercase}.profile{display:grid;grid-template-columns:104px 1fr;gap:14px;align-items:center}.level{width:96px;height:96px;display:grid;place-content:center;text-align:center;border:3px double var(--gold);border-radius:50%;background:radial-gradient(circle,#38251a,#0b0908 72%);box-shadow:0 0 0 5px #4c3422,0 0 24px #a33b1e66}.level b{font:bold 39px Georgia;color:var(--gold2);text-shadow:0 2px 8px #000}.level small{font:800 9px system-ui;letter-spacing:2px;color:#d2a75e}.rank{font:bold 22px Georgia;color:#e3c18b;text-shadow:0 2px 5px #000}.muted{color:var(--muted);font:12px system-ui;line-height:1.45}.exp-row{display:flex;justify-content:space-between;font:800 10px system-ui;color:var(--gold2);margin-top:17px}.track{height:13px;background:#090909;border:1px solid #72583b;padding:2px;margin-top:7px;box-shadow:inset 0 2px 5px #000}.fill{height:100%;width:0;background:linear-gradient(90deg,#671714,#b72b27,#e5a54e);box-shadow:0 0 12px #b72b27;transition:width .35s}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:15px}.stat{background:linear-gradient(135deg,#211b18,#0b0b0c);border:1px solid #59432e;padding:11px 10px}.stat span{font:8px system-ui;letter-spacing:1.3px;color:#b8a58d}.stat b{display:block;color:var(--gold2);font:bold 24px Georgia;margin-top:5px}.workout{position:relative;border:1px solid #6a4c32;padding:14px;margin-top:12px;background:linear-gradient(110deg,rgba(36,25,19,.9),rgba(8,8,9,.96))}.workout:before{content:'✦';position:absolute;right:12px;top:8px;color:#8e3028;font-size:20px}.workout-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.workout h3{margin:0;font:bold 18px Georgia;color:#ead6b6}.pill{font:800 9px system-ui;letter-spacing:1.5px;color:var(--gold2);border:1px solid #8a633e;padding:5px 9px;background:#160f0c}.exercise{font:12px system-ui;color:#ded3c6;padding:9px 0;border-bottom:1px solid #ffffff15;line-height:1.4}.exercise:last-of-type{border:0}.btn{border:1px solid #d39b58;padding:12px 14px;font:800 10px system-ui;letter-spacing:1.3px;background:linear-gradient(100deg,#6e1d1b,#b52e28);color:#fff;width:100%;margin-top:13px;box-shadow:inset 0 1px #ffffff30}.btn:disabled{background:#292323;border-color:#51443a;color:#a89c8d}.btn.secondary{background:#211b18;border-color:#71563b;color:#e7c99b}.status{text-align:center;color:#b9a58b;font:9px system-ui;letter-spacing:1.5px;margin-top:8px}.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.mini{background:#ffffff08;border:1px solid #59432e;padding:12px}.mini b{color:var(--gold2);font:bold 22px Georgia;display:block;margin-top:4px}.mini span{color:var(--muted);font:9px system-ui;letter-spacing:1px}.theme-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.theme{border:1px solid #574448;padding:11px;background:#1a1719;color:#eee;text-align:left}.theme.active{outline:2px solid var(--gold);border-color:var(--gold)}.swatch{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px}.file-label{display:block;text-align:center;padding:13px;border:1px dashed var(--gold);color:var(--gold2);font:700 11px system-ui;margin-top:10px}.file-label input{display:none}.nav{position:fixed;z-index:5;bottom:0;left:0;right:0;padding:8px 5px calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(5,1fr);gap:3px;background:rgba(7,7,8,.97);border-top:1px solid #715034;backdrop-filter:blur(15px)}.nav button{border:0;background:transparent;color:#9e9285;padding:6px 1px;font:9px system-ui}.nav button span{display:block;font-size:17px;margin-bottom:3px}.nav button.active{color:var(--gold2);text-shadow:0 0 9px #b52e28}.page{display:none}.page.active{display:block}.notice{font:10px/1.55 system-ui;color:#b9ada0}.achievement{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #ffffff18;font:12px system-ui}.achievement b{color:var(--gold2)}.danger{color:#ff8c82}.footer{text-align:center;color:#9c7854;font:10px Georgia;letter-spacing:4px;padding:23px 0 4px}.rank-seal{text-align:center;padding:18px;border:3px double var(--gold);background:radial-gradient(circle,#3a2518,#090909 70%);margin:10px auto;max-width:230px}.rank-seal strong{display:block;font-size:34px;color:var(--gold2)}
+@media(min-width:600px){.stats{grid-template-columns:repeat(4,1fr)}.hero{min-height:330px}.app{padding-top:20px}}
 </style>
 </head>
 <body>
 <div class="app">
 <header class="hero">
- <div class="brand">THE WARRIOR PATH</div>
+ <div class="brand">THE PATH OF THE WARRIOR</div>
  <h1>TITAN SYSTEM</h1>
  <div class="sub">NECK &amp; TRAPS DEVELOPMENT</div>
 </header>
@@ -25,7 +24,7 @@
 <main>
 <section id="home" class="page active">
  <div class="panel">
-  <div class="section">✦ ПРОФИЛЬ ВОИНА ✦</div>
+  <div class="section">ПРОФИЛЬ СПОРТСМЕНА</div>
   <div class="profile">
    <div class="level"><b id="level">1</b><small>LEVEL</small></div>
    <div><div class="rank" id="rank">НОВИЧОК</div><div class="muted">Каждая тренировка приближает к цели.</div><div class="muted" style="margin-top:7px">До следующего уровня: <b id="remaining">500</b> EXP</div></div>
@@ -41,7 +40,7 @@
  </div>
 
  <div class="panel">
-  <div class="section">⚔ БОЕВОЙ РАСПОРЯДОК ⚔</div>
+  <div class="section">БОЕВОЙ РАСПОРЯДОК</div>
   <div class="workout">
    <div class="workout-top"><h3>ПОНЕДЕЛЬНИК</h3><span class="pill">NECK</span></div>
    <div class="exercise">01 · Подбородок назад (chin tucks) — 2 × 10</div>
@@ -64,7 +63,7 @@
 </section>
 
 <section id="progress" class="page">
- <div class="panel"><div class="section">✦ СТАТИСТИКА СИСТЕМЫ ✦</div>
+ <div class="panel"><div class="section">СТАТИСТИКА ПРОГРЕССА</div>
   <div class="grid2">
    <div class="mini"><span>ВСЕГО ТРЕНИРОВОК</span><b id="pCount">0</b></div>
    <div class="mini"><span>ЗАРАБОТАНО EXP</span><b id="pExp">0</b></div>
@@ -78,6 +77,10 @@
 <section id="achievements" class="page">
  <div class="panel"><div class="section">ДОСТИЖЕНИЯ</div><div id="achievementsList"></div></div>
 </section>
+
+<section id="rankpage" class="page">
+ <div class="panel"><div class="section">ВОИНСКОЕ ЗВАНИЕ</div><div class="rank-seal"><span>ТЕКУЩИЙ УРОВЕНЬ</span><strong id="rankLevel">1</strong><b id="rankName">НОВИЧОК</b></div><p class="notice" style="text-align:center">Каждая завершённая тренировка укрепляет твою дисциплину. Продолжай путь — следующий ранг ждёт.</p><div class="exp-row"><span>ПРОГРЕСС ДО НОВОГО УРОВНЯ</span><b id="rankExp">0 / 500</b></div><div class="track"><div class="fill" id="rankBar"></div></div></div>
+ </section>
 
 <section id="settings" class="page">
  <div class="panel">
@@ -110,7 +113,8 @@
 <nav class="nav">
  <button class="active" data-page="home" onclick="showPage('home',this)"><span>⚔</span>Главная</button>
  <button data-page="progress" onclick="showPage('progress',this)"><span>▥</span>Прогресс</button>
- <button data-page="achievements" onclick="showPage('achievements',this)"><span>🏆</span>Награды</button>
+ <button data-page="achievements" onclick="showPage('achievements',this)"><span>♛</span>Награды</button>
+ <button data-page="rankpage" onclick="showPage('rankpage',this)"><span>♜</span>Ранг</button>
  <button data-page="settings" onclick="showPage('settings',this)"><span>⚙</span>Настройки</button>
 </nav>
 
@@ -132,8 +136,8 @@ function complete(id){
 function render(){
  const level=Math.floor(state.exp/500)+1,cur=state.exp%500,pct=Math.round(cur/500*100);
  const rank=level>=20?'ЛЕГЕНДА':level>=10?'ТИТАН':level>=5?'ВОИН':'НОВИЧОК';
- for(const [id,val] of Object.entries({level,exp:state.exp,count:state.count,remaining:500-cur,toLevel:500-cur,expText:`${cur} / 500 EXP`,rank,pCount:state.count,pExp:state.exp,pLevel:level,pPercent:pct+'%'})){const el=document.getElementById(id);if(el)el.textContent=val}
- document.getElementById('bar').style.width=pct+'%';
+ for(const [id,val] of Object.entries({level,exp:state.exp,count:state.count,remaining:500-cur,toLevel:500-cur,expText:`${cur} / 500 EXP`,rank,pCount:state.count,pExp:state.exp,pLevel:level,pPercent:pct+'%',rankLevel:level,rankName:rank,rankExp:`${cur} / 500 EXP`})){const el=document.getElementById(id);if(el)el.textContent=val}
+ document.getElementById('bar').style.width=pct+'%';document.getElementById('rankBar').style.width=pct+'%';
  ['mon','fri'].forEach(id=>{const done=!!state.completed[dateKey()+'_'+id],b=document.getElementById(id);b.disabled=done;b.textContent=done?'✓ ТРЕНИРОВКА ЗАСЧИТАНА':'ЗАВЕРШИТЬ · +100 EXP';document.getElementById(id+'Status').textContent=done?'ВЫПОЛНЕНО СЕГОДНЯ':'ОЖИДАЕТ ВЫПОЛНЕНИЯ'});
  document.getElementById('history').innerHTML=state.history.length?state.history.map(x=>`<div class="achievement"><span>${x.id==='mon'?'Понедельник · Шея':'Пятница · Трапеции'}<br><small>${x.date}</small></span><b>+${x.exp} EXP</b></div>`).join(''):'Пока нет завершённых тренировок.';
  const milestones=[['Первая тренировка',1],['Первые пять',5],['Десять тренировок',10],['Двадцать пять тренировок',25],['Пятьдесят тренировок',50]];
@@ -161,4 +165,4 @@ applyWallpaper(localStorage.getItem('titan_custom_wall')||"url('assets/warrior-w
 render();
 </script>
 </body>
-                                                                             </html>
+</html>
