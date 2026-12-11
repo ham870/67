@@ -1,6 +1,6 @@
 name: Build TITAN SYSTEM APK
 
-on:
+'on':
   workflow_dispatch:
   push:
     branches:
@@ -28,6 +28,9 @@ jobs:
           distribution: temurin
           java-version: 17
 
+      - name: Install Android SDK
+        uses: android-actions/setup-android@v3
+
       - name: Install dependencies
         run: npm install
 
@@ -48,3 +51,4 @@ jobs:
         with:
           name: TITAN-SYSTEM-debug-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
+
