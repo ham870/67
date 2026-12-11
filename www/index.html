@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#100d0e">
+<title>TITAN SYSTEM</title>
+<style>
+:root{--accent:#e34b35;--accent2:#e6a45e;--bg:#0b0b0e;--panel:rgba(22,20,21,.94);--line:#51302d;--muted:#a9a0a0;--wall:none}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#f3ece7;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background-image:linear-gradient(180deg,rgba(8,8,10,.56),rgba(8,8,10,.96) 44%,#09090b 100%),var(--wall);background-size:cover;background-position:center top;background-attachment:fixed;min-height:100vh}
+button,input{font:inherit}
+button{cursor:pointer}
+.app{max-width:760px;margin:auto;padding:14px 14px calc(88px + env(safe-area-inset-bottom))}
+.hero{min-height:190px;border:1px solid var(--line);border-radius:20px;padding:20px 18px;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(180deg,rgba(0,0,0,.03),rgba(0,0,0,.88)),url('assets/warrior-wallpaper.jpg') center 32%/cover;box-shadow:0 12px 35px #0008;overflow:hidden}
+.brand{font-size:11px;letter-spacing:4px;color:var(--accent2);font-weight:800}
+h1{font-family:Georgia,serif;font-size:clamp(34px,9vw,54px);letter-spacing:3px;margin:7px 0 0;text-shadow:0 3px 14px #000}
+.sub{font-size:10px;letter-spacing:3px;color:#d4c6bd}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:17px;margin-top:13px;box-shadow:0 8px 26px #0006;backdrop-filter:blur(10px)}
+.section{font-size:11px;letter-spacing:2.5px;color:var(--accent2);font-weight:800;margin:0 0 14px}
+.profile{display:grid;grid-template-columns:94px 1fr;gap:15px;align-items:center}
+.level{width:90px;height:90px;border:2px solid var(--accent);border-radius:50%;display:grid;place-content:center;text-align:center;box-shadow:0 0 24px color-mix(in srgb,var(--accent),transparent 65%)}
+.level b{font: bold 34px Georgia;color:var(--accent2)}
+.level small{font-size:9px;letter-spacing:2px;color:var(--muted)}
+.rank{font: bold 20px Georgia;margin-bottom:5px}
+.muted{color:var(--muted);font-size:12px}
+.exp-row{display:flex;justify-content:space-between;font-size:11px;color:var(--accent2);margin-top:17px}
+.track{height:11px;border-radius:20px;background:#393235;border:1px solid #554346;overflow:hidden;margin-top:8px}
+.fill{height:100%;width:0;background:linear-gradient(90deg,#9d211e,var(--accent),#f0a35e);box-shadow:0 0 12px var(--accent);transition:width .35s}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:15px}
+.stat{background:rgba(255,255,255,.045);border:1px solid #493638;border-radius:12px;padding:12px}
+.stat span{font-size:9px;color:var(--muted);letter-spacing:1px}
+.stat b{display:block;color:var(--accent2);font-size:25px;margin-top:4px}
+.workout{border:1px solid #493638;border-radius:13px;padding:14px;margin-top:11px;background:rgba(0,0,0,.22)}
+.workout-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.workout h3{margin:0;font: bold 18px Georgia}
+.pill{font-size:9px;letter-spacing:1.5px;color:var(--accent2);border:1px solid #76503d;border-radius:30px;padding:5px 8px}
+.exercise{font-size:13px;color:#d9cfca;padding:9px 0;border-bottom:1px solid #ffffff12;line-height:1.4}
+.exercise:last-of-type{border:0}
+.btn{border:0;border-radius:10px;padding:13px 14px;font-weight:850;letter-spacing:.7px;background:linear-gradient(100deg,var(--accent),#b63a2b);color:white;width:100%;margin-top:13px}
+.btn:disabled{background:#383335;color:#aaa}
+.btn.secondary{background:#292326;border:1px solid #65413d;color:#e7c4a4}
+.status{text-align:center;color:var(--muted);font-size:10px;margin-top:8px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.mini{background:#ffffff08;border:1px solid #493638;border-radius:11px;padding:12px}
+.mini b{color:var(--accent2);font-size:20px;display:block;margin-top:4px}
+.mini span{color:var(--muted);font-size:10px}
+.theme-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.theme{border:1px solid #574448;border-radius:10px;padding:11px;background:#1a1719;color:#eee;text-align:left}
+.theme.active{outline:2px solid var(--accent);border-color:var(--accent)}
+.swatch{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;vertical-align:middle}
+.file-label{display:block;text-align:center;padding:13px;border:1px dashed var(--accent);border-radius:10px;color:var(--accent2);font-weight:700;font-size:12px;margin-top:10px}
+.file-label input{display:none}
+.nav{position:fixed;z-index:5;bottom:0;left:0;right:0;padding:8px 7px calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,1fr);gap:5px;background:rgba(10,9,11,.96);border-top:1px solid #533536;backdrop-filter:blur(15px)}
+.nav button{border:0;background:transparent;color:#9e9290;padding:7px 2px;font-size:10px}
+.nav button span{display:block;font-size:18px;margin-bottom:3px}
+.nav button.active{color:var(--accent2)}
+.page{display:none}.page.active{display:block}
+.notice{font-size:11px;color:#b9aaa3;line-height:1.5}
+.achievement{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #ffffff12;font-size:12px}
+.achievement:last-child{border:0}
+.achievement b{color:var(--accent2)}
+.danger{color:#ff8c82}
+.footer{text-align:center;color:#8e7771;font:11px Georgia;letter-spacing:4px;padding:23px 0 4px}
+@media(min-width:600px){.stats{grid-template-columns:repeat(4,1fr)}.hero{min-height:240px}.app{padding-top:22px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="hero">
+ <div class="brand">PERSONAL TRAINING SYSTEM</div>
+ <h1>TITAN SYSTEM</h1>
+ <div class="sub">NECK &amp; TRAPS DEVELOPMENT</div>
+</header>
+
+<main>
+<section id="home" class="page active">
+ <div class="panel">
+  <div class="section">ПРОФИЛЬ СПОРТСМЕНА</div>
+  <div class="profile">
+   <div class="level"><b id="level">1</b><small>LEVEL</small></div>
+   <div><div class="rank" id="rank">НОВИЧОК</div><div class="muted">Каждая тренировка приближает к цели.</div><div class="muted" style="margin-top:7px">До следующего уровня: <b id="remaining">500</b> EXP</div></div>
+  </div>
+  <div class="exp-row"><span>ОПЫТ</span><b id="expText">0 / 500 EXP</b></div>
+  <div class="track"><div class="fill" id="bar"></div></div>
+  <div class="stats">
+   <div class="stat"><span>ОБЩИЙ EXP</span><b id="exp">0</b></div>
+   <div class="stat"><span>ТРЕНИРОВКИ</span><b id="count">0</b></div>
+   <div class="stat"><span>ДО УРОВНЯ</span><b id="toLevel">500</b></div>
+   <div class="stat"><span>ЗА ТРЕНИРОВКУ</span><b>+100</b></div>
+  </div>
+ </div>
+
+ <div class="panel">
+  <div class="section">БОЕВОЙ РАСПОРЯДОК</div>
+  <div class="workout">
+   <div class="workout-top"><h3>ПОНЕДЕЛЬНИК</h3><span class="pill">NECK</span></div>
+   <div class="exercise">01 · Подбородок назад (chin tucks) — 2 × 10</div>
+   <div class="exercise">02 · Изометрия вперёд — 2 × 5–10 сек</div>
+   <div class="exercise">03 · Изометрия назад — 2 × 5–10 сек</div>
+   <div class="exercise">04 · Боковая изометрия — 2 × 5–10 сек на сторону</div>
+   <button class="btn" id="mon" onclick="complete('mon')">ЗАВЕРШИТЬ · +100 EXP</button>
+   <div class="status" id="monStatus">ОЖИДАЕТ ВЫПОЛНЕНИЯ</div>
+  </div>
+  <div class="workout">
+   <div class="workout-top"><h3>ПЯТНИЦА</h3><span class="pill">TRAPS</span></div>
+   <div class="exercise">01 · Лёгкие шраги — 2 × 12</div>
+   <div class="exercise">02 · Фермерская прогулка — 2 × 20 сек</div>
+   <div class="exercise">03 · Тяга резинки к лицу — 2 × 15</div>
+   <button class="btn" id="fri" onclick="complete('fri')">ЗАВЕРШИТЬ · +100 EXP</button>
+   <div class="status" id="friStatus">ОЖИДАЕТ ВЫПОЛНЕНИЯ</div>
+  </div>
+  <p class="notice">Важно: это шаблон для будущего возвращения к тренировкам после соревнований. В 15 лет упражнения для шеи согласуй с тренером или спортивным врачом, выполняй без боли и без дополнительного веса на голову. Не делай борцовские мосты. Шраги и переноски — только с лёгким контролируемым весом и правильной техникой.</p>
+ </div>
+</section>
+
+<section id="progress" class="page">
+ <div class="panel"><div class="section">СТАТИСТИКА ПРОГРЕССА</div>
+  <div class="grid2">
+   <div class="mini"><span>ВСЕГО ТРЕНИРОВОК</span><b id="pCount">0</b></div>
+   <div class="mini"><span>ЗАРАБОТАНО EXP</span><b id="pExp">0</b></div>
+   <div class="mini"><span>ТЕКУЩИЙ УРОВЕНЬ</span><b id="pLevel">1</b></div>
+   <div class="mini"><span>ПРОГРЕСС УРОВНЯ</span><b id="pPercent">0%</b></div>
+  </div>
+  <div class="section" style="margin-top:22px">ПОСЛЕДНИЕ ТРЕНИРОВКИ</div><div id="history" class="notice">Пока нет завершённых тренировок.</div>
+ </div>
+</section>
+
+<section id="achievements" class="page">
+ <div class="panel"><div class="section">ДОСТИЖЕНИЯ</div><div id="achievementsList"></div></div>
+</section>
+
+<section id="settings" class="page">
+ <div class="panel">
+  <div class="section">ТЕМА ОФОРМЛЕНИЯ</div>
+  <div class="theme-grid">
+   <button class="theme" data-theme="warrior" onclick="setTheme('warrior')"><span class="swatch" style="background:#e34b35"></span>WARRIOR</button>
+   <button class="theme" data-theme="gold" onclick="setTheme('gold')"><span class="swatch" style="background:#d6a64c"></span>GOLD</button>
+   <button class="theme" data-theme="blood" onclick="setTheme('blood')"><span class="swatch" style="background:#e33c4a"></span>BLOOD</button>
+   <button class="theme" data-theme="ice" onclick="setTheme('ice')"><span class="swatch" style="background:#62bde9"></span>ICE</button>
+   <button class="theme" data-theme="emerald" onclick="setTheme('emerald')"><span class="swatch" style="background:#55c987"></span>EMERALD</button>
+   <button class="theme" data-theme="dark" onclick="setTheme('dark')"><span class="swatch" style="background:#bbb"></span>DARK</button>
+  </div>
+ </div>
+ <div class="panel">
+  <div class="section">ОБОИ</div>
+  <p class="notice">По умолчанию установлены обои WARRIOR. Можно выбрать собственную фотографию из галереи.</p>
+  <label class="file-label">🖼 ВЫБРАТЬ ФОТО ИЗ ГАЛЕРЕИ<input id="wallpaperInput" type="file" accept="image/*"></label>
+  <button class="btn secondary" onclick="resetWallpaper()">ВЕРНУТЬ ОБОИ WARRIOR</button>
+ </div>
+ <div class="panel">
+  <div class="section">ДАННЫЕ</div>
+  <p class="notice">Прогресс хранится локально на этом устройстве. Удаление данных приложения или очистка хранилища может стереть прогресс.</p>
+  <button class="btn secondary danger" onclick="resetProgress()">СБРОСИТЬ ВЕСЬ ПРОГРЕСС</button>
+ </div>
+</section>
+</main>
+<div class="footer">NEVER GIVE UP · TITAN SYSTEM</div>
+</div>
+
+<nav class="nav">
+ <button class="active" data-page="home" onclick="showPage('home',this)"><span>⚔</span>Главная</button>
+ <button data-page="progress" onclick="showPage('progress',this)"><span>▥</span>Прогресс</button>
+ <button data-page="achievements" onclick="showPage('achievements',this)"><span>🏆</span>Награды</button>
+ <button data-page="settings" onclick="showPage('settings',this)"><span>⚙</span>Настройки</button>
+</nav>
+
+<script>
+const STORE='titan_system_v1';
+const DEFAULT={exp:0,count:0,completed:{},history:[]};
+let state=loadState();
+function loadState(){try{const x=JSON.parse(localStorage.getItem(STORE));return x&&Number.isFinite(x.exp)&&Number.isFinite(x.count)?{...DEFAULT,...x}:structuredClone(DEFAULT)}catch(e){return structuredClone(DEFAULT)}}
+function save(){try{localStorage.setItem(STORE,JSON.stringify(state))}catch(e){alert('Не удалось сохранить данные. Освободи место в памяти телефона.');}}
+function dateKey(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+function complete(id){
+ const key=dateKey()+'_'+id;
+ if(state.completed[key])return;
+ state.completed[key]=true;state.exp+=100;state.count++;
+ state.history.unshift({id,date:new Date().toLocaleDateString('ru-RU'),exp:100});
+ state.history=state.history.slice(0,30);
+ save();render();
+}
+function render(){
+ const level=Math.floor(state.exp/500)+1,cur=state.exp%500,pct=Math.round(cur/500*100);
+ const rank=level>=20?'ЛЕГЕНДА':level>=10?'ТИТАН':level>=5?'ВОИН':'НОВИЧОК';
+ for(const [id,val] of Object.entries({level,exp:state.exp,count:state.count,remaining:500-cur,toLevel:500-cur,expText:`${cur} / 500 EXP`,rank,pCount:state.count,pExp:state.exp,pLevel:level,pPercent:pct+'%'})){const el=document.getElementById(id);if(el)el.textContent=val}
+ document.getElementById('bar').style.width=pct+'%';
+ ['mon','fri'].forEach(id=>{const done=!!state.completed[dateKey()+'_'+id],b=document.getElementById(id);b.disabled=done;b.textContent=done?'✓ ТРЕНИРОВКА ЗАСЧИТАНА':'ЗАВЕРШИТЬ · +100 EXP';document.getElementById(id+'Status').textContent=done?'ВЫПОЛНЕНО СЕГОДНЯ':'ОЖИДАЕТ ВЫПОЛНЕНИЯ'});
+ document.getElementById('history').innerHTML=state.history.length?state.history.map(x=>`<div class="achievement"><span>${x.id==='mon'?'Понедельник · Шея':'Пятница · Трапеции'}<br><small>${x.date}</small></span><b>+${x.exp} EXP</b></div>`).join(''):'Пока нет завершённых тренировок.';
+ const milestones=[['Первая тренировка',1],['Первые пять',5],['Десять тренировок',10],['Двадцать пять тренировок',25],['Пятьдесят тренировок',50]];
+ document.getElementById('achievementsList').innerHTML=milestones.map(([name,n])=>`<div class="achievement"><span>${name}<br><small>${n} тренировок</small></span><b>${state.count>=n?'ОТКРЫТО':'🔒 '+n}</b></div>`).join('');
+}
+function showPage(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'})}
+const themes={
+ warrior:['#e34b35','#e6a45e','rgba(22,20,21,.94)','#51302d'],
+ gold:['#d6a64c','#f0d18a','rgba(24,22,17,.95)','#66502b'],
+ blood:['#e33c4a','#ff9b9b','rgba(27,15,18,.95)','#6c2932'],
+ ice:['#62bde9','#b9e8ff','rgba(13,24,34,.95)','#28516a'],
+ emerald:['#55c987','#b0f0c9','rgba(13,27,20,.95)','#28583d'],
+ dark:['#c7c7c7','#ffffff','rgba(22,22,24,.95)','#444']
+};
+function setTheme(name){const t=themes[name]||themes.warrior;const r=document.documentElement.style;r.setProperty('--accent',t[0]);r.setProperty('--accent2',t[1]);r.setProperty('--panel',t[2]);r.setProperty('--line',t[3]);localStorage.setItem('titan_theme',name);document.querySelectorAll('.theme').forEach(b=>b.classList.toggle('active',b.dataset.theme===name))}
+function applyWallpaper(data){document.documentElement.style.setProperty('--wall',data?`url("${data}")`:'none')}
+function resetWallpaper(){localStorage.removeItem('titan_custom_wall');applyWallpaper("url('assets/warrior-wallpaper.jpg')")}
+document.getElementById('wallpaperInput').addEventListener('change',e=>{
+ const file=e.target.files?.[0];if(!file)return;if(!file.type.startsWith('image/')){alert('Выбери изображение.');return}
+ const reader=new FileReader();reader.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),s=Math.min(1,1500/Math.max(im.width,im.height));c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);const data=c.toDataURL('image/jpeg',.78);try{localStorage.setItem('titan_custom_wall',data);applyWallpaper(data)}catch(err){alert('Файл слишком большой для сохранения. Выбери изображение поменьше.')}};im.src=reader.result};reader.readAsDataURL(file);e.target.value='';
+});
+function resetProgress(){if(!confirm('Точно удалить весь EXP, уровни и историю тренировок?'))return;state=structuredClone(DEFAULT);save();render()}
+setTheme(localStorage.getItem('titan_theme')||'warrior');
+applyWallpaper(localStorage.getItem('titan_custom_wall')||"url('assets/warrior-wallpaper.jpg')");
+render();
+</script>
+</body>
+  </html>
